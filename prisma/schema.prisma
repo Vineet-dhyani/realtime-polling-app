@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  name         String
+  email        String  @unique
+  passwordHash String
+  polls        Poll[]  @relation("UserPolls") 
+  votes        Vote[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Poll {
+  id          Int          @id @default(autoincrement())
+  question    String
+  isPublished Boolean      @default(false)
+  creator     User         @relation("UserPolls", fields: [creatorId], references: [id])
+  creatorId   Int
+  options     PollOption[]
+  votes       Vote[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([creatorId])
+}
+
+model PollOption {
+  id        Int    @id @default(autoincrement())
+  text      String
+  poll      Poll   @relation(fields: [pollId], references: [id])
+  pollId    Int
+  votes     Vote[]
+  createdAt DateTime @default(now())
+
+  @@index([pollId])
+}
+
+model Vote {
+  id           Int        @id @default(autoincrement())
+  user         User       @relation(fields: [userId], references: [id])
+  userId       Int
+  poll         Poll       @relation(fields: [pollId], references: [id])
+  pollId       Int
+  pollOption   PollOption @relation(fields: [pollOptionId], references: [id])
+  pollOptionId Int
+  createdAt    DateTime   @default(now())
+
+  // enforce only one vote per (user, poll)
+  @@unique([userId, pollId], name: "unique_user_poll_vote")
+
+  @@index([pollId])
+  @@index([userId])
+  @@index([pollOptionId])
+}
