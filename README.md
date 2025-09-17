@@ -23,7 +23,7 @@ This project allows:
 
 ## 📂 Folder Structure
 src/
-├── config/ # DB & env setup
+├── config/ # DB & environment setup
 ├── middlewares/ # Auth, Error handler
 ├── services/ # Business logic (UserService, PollService, VoteService)
 ├── controllers/ # Handle requests, call services
@@ -34,54 +34,64 @@ src/
 └── index.js # App entry point
 
 
+
+
 ---
 
 ## ⚙️ Setup Instructions
 
-### 1. Clone Repo
-    ```bash
-    git clone https://github.com/YOUR_USERNAME/move37-realtime-polling.git
-    cd move37-realtime-polling
+### 1️⃣ Clone Repo
+```bash
+git clone https://github.com/YOUR_USERNAME/realtime-polling-app.git
+cd realtime-polling-app
 
-2. Install Dependencies
-    npm install
+2️⃣ Install Dependencies
+   npm install
 
-3. Configure Environment
-    DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/move37_polling_dev?schema=public"
+3️⃣ Configure Environment
+    Create a .env file in the project root:
+    DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/realtime_polling?schema=public"
     JWT_SECRET="supersecret"
     PORT=4000
 
-4. Run Prisma Migrations
-    npx prisma migrate dev --name init
+4️⃣ Run Prisma Migrations
+   npx prisma migrate dev --name init
 
-5. Start Server
+5️⃣ Start Server
    npm run dev
 
 
 
-
-
 📌 API Endpoints
-Auth
+🔐 Auth
 
-POST /api/auth/register → Register user
+POST /voting/auth/register → Register user
 
-POST /api/auth/login → Login user
+POST /voting/auth/login → Login user
 
-Polls
+📊 Polls
 
-POST /api/polls → Create a poll
+POST /voting/polls → Create a poll (auth required)
 
-GET /api/polls/:id → Get poll with options
+GET /voting/polls/:id → Get poll with options
 
-GET /api/polls → List polls
+GET /voting/polls → List all polls
 
-Votes
+🗳️ Votes
 
-POST /api/votes → Cast a vote
+POST /voting/votes → Cast a vote (auth required)
 
 🔌 WebSocket Events
 
 join_poll:<pollId> → Join a poll room
 
 poll_update:<pollId> → Receive real-time poll results
+
+
+📄 Documentation
+
+HLD.md
+ → High-Level Design
+
+LLD.md
+ → Low-Level Design
